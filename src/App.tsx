@@ -9,6 +9,8 @@ import { ActiveTab } from './types';
 import { Language } from './locales';
 import Navigation from './components/Navigation';
 import HomeView from './components/HomeView';
+import HealthcareHomeView from './components/HealthcareHomeView';
+import FoodBeverageView from './components/FoodBeverageView';
 import ClinicView from './components/ClinicView';
 import LabView from './components/LabView';
 import HowItWorksView from './components/HowItWorksView';
@@ -205,6 +207,10 @@ export default function App() {
     switch (activeTab) {
       case 'home':
         return <HomeView setActiveTab={setActiveTab} language={language} />;
+      case 'healthcare-home':
+        return <HealthcareHomeView setActiveTab={setActiveTab} language={language} />;
+      case 'food-beverage':
+        return <FoodBeverageView onBookDemoClick={onBookDemoClick} />;
       case 'clinic-front-desk':
         return <ClinicView onBookDemoClick={onBookDemoClick} />;
       case 'lab-assistant':

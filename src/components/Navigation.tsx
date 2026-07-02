@@ -29,15 +29,70 @@ export default function Navigation({ activeTab, setActiveTab, darkMode, setDarkM
 
   const t = translations[language] || translations.en;
 
-  const navItems = [
-    { label: t.home, id: 'home' as ActiveTab },
-    { label: t.clinic, id: 'clinic-front-desk' as ActiveTab },
-    { label: t.lab, id: 'lab-assistant' as ActiveTab },
-    { label: t.howItWorks, id: 'how-it-works' as ActiveTab },
-    { label: language === 'fr' ? 'Portail Patient' : language === 'es' ? 'Portal Paciente' : 'Patient Portal', id: 'patient-portal' as ActiveTab },
-  ];
+  const isHealthcareView = ['healthcare-home', 'clinic-front-desk', 'lab-assistant', 'patient-portal'].includes(activeTab);
+  const isFoodBeverageView = ['food-beverage'].includes(activeTab);
+
+  const getNavItems = () => {
+    if (isHealthcareView) {
+      return [
+        { label: 'Solution Selector', id: 'home' as ActiveTab },
+        { label: 'Healthcare Home', id: 'healthcare-home' as ActiveTab },
+        { label: t.clinic, id: 'clinic-front-desk' as ActiveTab },
+        { label: t.lab, id: 'lab-assistant' as ActiveTab },
+        { label: 'Patient Portal', id: 'patient-portal' as ActiveTab },
+      ];
+    } else if (isFoodBeverageView) {
+      return [
+        { label: 'Solution Selector', id: 'home' as ActiveTab },
+        { label: 'Food & Beverage', id: 'food-beverage' as ActiveTab },
+        { label: 'Demo Sandbox', id: 'food-beverage' as ActiveTab, scrollId: 'food-chat-simulation' },
+        { label: 'Free Audit', id: 'food-beverage' as ActiveTab, scrollId: 'free-audit-form' },
+      ];
+    } else {
+      return [
+        { label: 'Solution Selector', id: 'home' as ActiveTab },
+        { label: 'Healthcare Solutions', id: 'healthcare-home' as ActiveTab },
+        { label: 'Food & Beverage Solutions', id: 'food-beverage' as ActiveTab },
+        { label: t.howItWorks, id: 'how-it-works' as ActiveTab },
+      ];
+    }
+  };
+
+  const navItems = getNavItems();
 
   const searchDataset = [
+    {
+      title: 'Food & Beverage AI Solutions',
+      desc: '24/7 AI Sales, Ordering & Support assistant for WhatsApp, Phone calls, Social DMs.',
+      type: 'Service Plan',
+      tabId: 'food-beverage' as ActiveTab,
+    },
+    {
+      title: 'Free Sales Audit (F&B)',
+      desc: 'Book a 15-minute complimentary review to spot slow response and missed enquiry leakages.',
+      type: 'Audit',
+      tabId: 'food-beverage' as ActiveTab,
+      scrollId: 'free-audit-form',
+    },
+    {
+      title: 'Interactive Live Chat Simulator (Food & Beverage)',
+      desc: 'Simulate bulk wholesaling, digital menu checkouts, table bookings, and lead captures.',
+      type: 'Interactive Sandbox',
+      tabId: 'food-beverage' as ActiveTab,
+      scrollId: 'food-chat-simulation',
+    },
+    {
+      title: 'Distributors & Wholesalers Automations',
+      desc: 'Automates product catalogs, MoQs inquiries, dealership terms and structured rep routing.',
+      type: 'Workflow',
+      tabId: 'food-beverage' as ActiveTab,
+    },
+    {
+      title: 'Restaurants, Lounges & Cafés Digital Assistant',
+      desc: 'Interactive table reservation coordination and general calorie allergen disclosure answering.',
+      type: 'Workflow',
+      tabId: 'food-beverage' as ActiveTab,
+    },
     {
       title: 'Clinic Front Desk AI Solutions',
       desc: '24/7 AI front desk for Patient enquiries, booking appointments, and sharing lab results.',
@@ -66,70 +121,70 @@ export default function Navigation({ activeTab, setActiveTab, darkMode, setDarkM
       title: 'Efficiency & Conversion Metrics Compare',
       desc: 'Analytics chart measuring tradicional clinic vs Voxabot-powered office accuracy rates.',
       type: 'Performance Analytics',
-      tabId: 'home' as ActiveTab,
+      tabId: 'healthcare-home' as ActiveTab,
       scrollId: 'efficiency-metrics',
     },
     {
       title: 'What is Voxabot AI?',
       desc: 'Administrative clinical communications assistant helping clinics with non-clinical FAQ.',
       type: 'FAQ',
-      tabId: 'home' as ActiveTab,
+      tabId: 'healthcare-home' as ActiveTab,
       faqId: 'faq-1',
     },
     {
       title: 'Is Voxabot AI only for large hospitals?',
       desc: 'Configurable for small private practice, laboratories, as medical office networks.',
       type: 'FAQ',
-      tabId: 'home' as ActiveTab,
+      tabId: 'healthcare-home' as ActiveTab,
       faqId: 'faq-2',
     },
     {
       title: 'Does Voxabot AI replace our front-desk staff?',
       desc: 'Bypasses replacements. Handles repetitive questions while humans focus on in-person patients.',
       type: 'FAQ',
-      tabId: 'home' as ActiveTab,
+      tabId: 'healthcare-home' as ActiveTab,
       faqId: 'faq-3',
     },
     {
       title: 'Can it work with WhatsApp?',
       desc: 'Full WhatsApp operational status updates, pre-test fasting instructions, and clinic FAQ.',
       type: 'FAQ',
-      tabId: 'home' as ActiveTab,
+      tabId: 'healthcare-home' as ActiveTab,
       faqId: 'faq-4',
     },
     {
       title: 'Can it answer phone calls?',
       desc: 'Missed-call recovery automations, instant WhatsApp follow-up triggers, out-of-hours assistance.',
       type: 'FAQ',
-      tabId: 'home' as ActiveTab,
+      tabId: 'healthcare-home' as ActiveTab,
       faqId: 'faq-5',
     },
     {
       title: 'Can it book appointments?',
       desc: 'Patient details, clinical services selection, and synchronized calendar appointment capture.',
       type: 'FAQ',
-      tabId: 'home' as ActiveTab,
+      tabId: 'healthcare-home' as ActiveTab,
       faqId: 'faq-6',
     },
     {
       title: 'Can it handle lab result questions?',
       desc: 'Result status tracking, collecting times reminder, and physical location information.',
       type: 'FAQ',
-      tabId: 'home' as ActiveTab,
+      tabId: 'healthcare-home' as ActiveTab,
       faqId: 'faq-7',
     },
     {
       title: 'Can Voxabot AI interpret lab results medically?',
       desc: 'No clinical feedback. Clinical topics are instantly flagged and forwarded to doctors.',
       type: 'FAQ',
-      tabId: 'home' as ActiveTab,
+      tabId: 'healthcare-home' as ActiveTab,
       faqId: 'faq-8',
     },
     {
       title: 'How long does a typical setup take?',
       desc: 'Simple custom trials setup under a week upon approving base medical materials.',
       type: 'FAQ',
-      tabId: 'home' as ActiveTab,
+      tabId: 'healthcare-home' as ActiveTab,
       faqId: 'faq-9',
     },
   ];
@@ -145,12 +200,22 @@ export default function Navigation({ activeTab, setActiveTab, darkMode, setDarkM
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const handleNavClick = (tabId: ActiveTab) => {
+  const handleNavClick = (tabId: ActiveTab, scrollId?: string) => {
     setActiveTab(tabId);
     setMobileMenuOpen(false);
     setIsSearchFocused(false);
     setSearchQuery('');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    
+    setTimeout(() => {
+      if (scrollId) {
+        const el = document.getElementById(scrollId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }, 120);
   };
 
   const handleSearchResultSelect = (item: typeof searchDataset[number]) => {
@@ -257,8 +322,8 @@ export default function Navigation({ activeTab, setActiveTab, darkMode, setDarkM
               const isActive = activeTab === item.id;
               return (
                 <button
-                  key={item.id}
-                  onClick={() => handleNavClick(item.id)}
+                  key={item.id + '-' + (item.scrollId || '')}
+                  onClick={() => handleNavClick(item.id, item.scrollId)}
                   className={`relative rounded-full px-4 py-1.5 text-xs uppercase tracking-wider font-bold transition-colors cursor-pointer select-none ${
                     isActive ? 'text-[#1A1A1A] dark:text-white' : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                   }`}
@@ -443,8 +508,8 @@ export default function Navigation({ activeTab, setActiveTab, darkMode, setDarkM
                       const isActive = activeTab === item.id;
                       return (
                         <button
-                          key={item.id}
-                          onClick={() => handleNavClick(item.id)}
+                          key={item.id + '-' + (item.scrollId || '')}
+                          onClick={() => handleNavClick(item.id, item.scrollId)}
                           className={`flex w-full items-center justify-between rounded-full px-4 py-3 text-sm font-bold uppercase tracking-wider transition-colors ${
                             isActive 
                               ? 'bg-blue-50 dark:bg-blue-950/30 text-[#0052FF] dark:text-blue-400 border-l-2 border-[#0052FF]' 

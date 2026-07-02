@@ -214,7 +214,7 @@ export default function FooterView({ setActiveTab }: FooterViewProps) {
 
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-white/5">
             <p>
-              &copy; {currentYear} Voxabot AI. All rights reserved. Designed for high-performing clinic and diagnostic laboratory operations.
+              &copy; 2026 Voxabot AI Solutions Ltd. All rights reserved.
             </p>
             <div className="flex items-center gap-6">
               <span className="text-slate-500">HIPAA Compliant Data Integrity Protocols</span>

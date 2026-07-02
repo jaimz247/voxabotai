@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-export type ActiveTab = 'home' | 'clinic-front-desk' | 'lab-assistant' | 'how-it-works' | 'book-demo' | 'staff-dashboard' | 'patient-portal';
+export type ActiveTab = 'home' | 'healthcare-home' | 'clinic-front-desk' | 'lab-assistant' | 'how-it-works' | 'book-demo' | 'staff-dashboard' | 'patient-portal' | 'food-beverage';
 
 export interface DemoSubmission {
   id: string;
