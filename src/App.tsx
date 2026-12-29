@@ -276,10 +276,17 @@ export default function App() {
           </motion.div>
         </AnimatePresence>
 
-        {/* Dynamic auxiliary visual sections */}
-        {activeTab !== 'how-it-works' && activeTab !== 'book-demo' && <SafetyView />}
-        
-        <FAQView />
+        {/* Industry-specific auxiliary sections */}
+        {(activeTab === 'healthcare-home' ||
+          activeTab === 'clinic-front-desk' ||
+          activeTab === 'lab-assistant' ||
+          activeTab === 'patient-portal') && <SafetyView />}
+
+        {(activeTab === 'healthcare-home' ||
+          activeTab === 'clinic-front-desk' ||
+          activeTab === 'lab-assistant' ||
+          activeTab === 'patient-portal' ||
+          activeTab === 'how-it-works') && <FAQView />}
       </main>
 
       {/* Floating Action Button - Direct WhatsApp Link & Quick Console */}

@@ -50,9 +50,9 @@ export default function Navigation({ activeTab, setActiveTab, darkMode, setDarkM
       ];
     } else {
       return [
-        { label: 'Solution Selector', id: 'home' as ActiveTab },
-        { label: 'Healthcare Solutions', id: 'healthcare-home' as ActiveTab },
-        { label: 'Food & Beverage Solutions', id: 'food-beverage' as ActiveTab },
+        { label: 'Home', id: 'home' as ActiveTab },
+        { label: 'Healthcare', id: 'healthcare-home' as ActiveTab },
+        { label: 'Food & Beverage', id: 'food-beverage' as ActiveTab },
         { label: t.howItWorks, id: 'how-it-works' as ActiveTab },
       ];
     }
@@ -257,21 +257,25 @@ export default function Navigation({ activeTab, setActiveTab, darkMode, setDarkM
 
   return (
     <>
-      {/* Top Banner */}
-      <div className="w-full bg-[#1A1A1A] border-b border-black/10 py-2 px-4 text-center text-[11px] text-white/90 uppercase tracking-wider select-none">
-        <span className="inline-flex items-center gap-2">
-          <span className="flex h-2 w-2 relative">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0052FF]"></span>
-          </span>
-          <span className="font-bold">Voxabot Network Status: Live & Operational</span>
-          <span className="hidden md:inline text-white/40">•</span>
-          <span className="hidden md:inline text-white/80">WhatsApp Agent Live at +234 814 595 6772 — It takes voice calls & responds to chat messages 24/7!</span>
+      {/* Top Utility Bar */}
+      <div className="w-full bg-[#F1F3F6] dark:bg-[#11151E] border-b border-slate-200/80 dark:border-white/10 py-2 px-4 text-center text-xs text-slate-600 dark:text-slate-300 select-none">
+        <span className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5">
+          <span className="font-medium text-slate-800 dark:text-slate-100">Try our live WhatsApp &amp; Voice agent:</span>
+          <a
+            href="https://wa.me/2348145956772"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-[#0052FF] dark:text-blue-400 hover:underline tabular-nums whitespace-nowrap"
+          >
+            +234 814 595 6772
+          </a>
+          <span className="hidden md:inline text-slate-300 dark:text-slate-600" aria-hidden="true">·</span>
+          <span className="hidden md:inline text-slate-500 dark:text-slate-400">Available 24/7 for chat messages and voice calls</span>
         </span>
       </div>
 
       {/* Main Header */}
-      <header className="sticky top-0 z-50 w-full border-b border-black/5 dark:border-white/10 bg-brand-dark/95 dark:bg-[#0A0A0A]/95 backdrop-blur-md transition-colors duration-300">
+      <header className="sticky top-0 z-50 w-full border-b border-slate-200/70 dark:border-white/10 bg-white/90 dark:bg-[#0B0D12]/90 backdrop-blur-md transition-colors duration-300">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
           
           {/* Logo */}
@@ -299,7 +303,7 @@ export default function Navigation({ activeTab, setActiveTab, darkMode, setDarkM
                     setLogoLoadError(true);
                   }
                 }}
-                className="h-10 md:h-12 w-auto object-contain block dark:opacity-90 dark:brightness-110"
+                className="h-10 md:h-12 w-auto object-contain block dark:brightness-0 dark:invert"
               />
             ) : (
               <>
@@ -324,7 +328,7 @@ export default function Navigation({ activeTab, setActiveTab, darkMode, setDarkM
                 <button
                   key={item.id + '-' + (item.scrollId || '')}
                   onClick={() => handleNavClick(item.id, item.scrollId)}
-                  className={`relative rounded-full px-4 py-1.5 text-xs uppercase tracking-wider font-bold transition-colors cursor-pointer select-none ${
+                  className={`relative rounded-full px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer select-none whitespace-nowrap shrink-0 ${
                     isActive ? 'text-[#1A1A1A] dark:text-white' : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                   }`}
                   id={`nav-item-${item.id}`}
